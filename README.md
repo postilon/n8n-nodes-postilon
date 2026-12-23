@@ -64,7 +64,7 @@ For n8n 1.x and later. No runtime dependencies.
 
 ## Development
 
-`npm install`, then `npm run dev` starts n8n with these nodes loaded. `npm run lint`, `npm run build` and `npm test` must pass. Pushing a `v*` tag publishes to npm from GitHub Actions with provenance.
+`npm install`, then `npm run dev` starts n8n with these nodes loaded. `npm run lint`, `npm run build` and `npm test` must pass. Pushing a `v*` tag stages the version on npm from GitHub Actions with provenance; a maintainer approves it with 2FA.
 
 ## License
 
