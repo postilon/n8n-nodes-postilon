@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-postilon",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "n8n nodes for Postilon: send email, manage contacts, and start workflows from email events.",
 	"license": "MIT",
 	"homepage": "https://postilon.com/docs/n8n",

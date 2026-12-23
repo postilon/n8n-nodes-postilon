@@ -147,6 +147,18 @@ test('create or update changes a contact that already exists', async () => {
 		'https://api.postilon.com/v1/contacts/jane%2Bnews%40example.com',
 	);
 	assert.deepEqual(updated.calls[1].body, fields);
+
+	// n8n sends no body for an empty one, which the API refuses.
+	const unchanged = fakeContext({
+		params: { ...params, fields: {} },
+		responses: [
+			[409, { error: { code: 'already_exists' } }],
+			[200, { id: 'con_1' }],
+		],
+	});
+	const [[same]] = await new Postilon().execute.call(unchanged);
+	assert.equal(same.json.id, 'con_1');
+	assert.equal(unchanged.calls[1].method, 'GET');
 });
 
 test('get many reads page after page, up to the limit', async () => {

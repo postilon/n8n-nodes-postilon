@@ -515,11 +515,14 @@ async function run(this: IExecuteFunctions, i: number): Promise<IDataObject | ID
 				allow: 409,
 			});
 			if (created) return created;
-			return (await postilonRequest.call(this, {
-				method: 'PATCH',
-				path: `/v1/contacts/${p(param('email'))}`,
-				body: fields,
-			}))!;
+			const path = `/v1/contacts/${p(param('email'))}`;
+			// With nothing to change, read the contact: n8n sends no body for an empty one.
+			return (await postilonRequest.call(
+				this,
+				Object.keys(fields).length
+					? { method: 'PATCH', path, body: fields }
+					: { method: 'GET', path },
+			))!;
 		}
 		case 'contact get':
 			return (await postilonRequest.call(this, {

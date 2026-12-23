@@ -9,7 +9,7 @@ The Postilon node also works as a tool of n8n's AI Agent.
 
 ## Installation
 
-In n8n, open **Settings → Community nodes → Install** and enter `n8n-nodes-postilon`. Only an owner or admin of the n8n instance can do this.
+In n8n, open **Settings → Community nodes → Install** and enter `n8n-nodes-postilon`. Only an owner or admin of the n8n instance can do this. If there is no **Install** button, your n8n allows only packages that n8n has verified: set `N8N_UNVERIFIED_PACKAGES_ENABLED=true` and restart it.
 
 ## Credentials
 
