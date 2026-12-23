@@ -1,0 +1,62 @@
+{
+	"name": "n8n-nodes-postilon",
+	"version": "0.1.0",
+	"description": "n8n nodes for Postilon: send email, manage contacts, and start workflows from email events.",
+	"license": "MIT",
+	"homepage": "https://postilon.com/docs/n8n",
+	"keywords": [
+		"n8n-community-node-package",
+		"email",
+		"transactional-email",
+		"postilon"
+	],
+	"author": {
+		"name": "Postilon",
+		"email": "hello@postilon.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/postilon/n8n-nodes-postilon.git"
+	},
+	"bugs": {
+		"url": "https://github.com/postilon/n8n-nodes-postilon/issues"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease",
+		"test": "node --test test/nodes.test.mjs"
+	},
+	"files": [
+		"dist",
+		"!dist/**/*.tsbuildinfo"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/PostilonApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Postilon/Postilon.node.js",
+			"dist/nodes/PostilonTrigger/PostilonTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "0.54.3",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"release-it": "20.2.0",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
